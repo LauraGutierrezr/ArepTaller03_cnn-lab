@@ -290,13 +290,14 @@ The CNN model was trained in SageMaker using a PyTorch Estimator and a custom tr
 
 # Creation endpoints successfully
 
-<img width="1059" height="223" alt="Captura" src="https://github.com/user-attachments/assets/7962996d-52bc-45c7-9697-f14e31b9b707" />
+<img width="1144" height="207" alt="Captura de pantalla" src="https://github.com/user-attachments/assets/1c347af8-1622-4cf9-9fc6-9e201c400e78" />
 
 
 <img width="668" height="557" alt="Captura" src="https://github.com/user-attachments/assets/9e820c4d-fbbe-4686-91ce-cf2e10c7eeef" />
 
 
-<img width="689" height="721" alt="Captura" src="https://github.com/user-attachments/assets/95abe118-602e-44ab-974b-4a790fe2cc9e" />
+<img width="638" height="684" alt="Captura de pantalla" src="https://github.com/user-attachments/assets/4e1809b9-10ef-43b6-a9e8-f08dbd1d12e8" />
+
 
 
 ---
