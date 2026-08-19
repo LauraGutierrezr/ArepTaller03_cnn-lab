@@ -102,6 +102,14 @@ Students must choose one existing public dataset suitable for convolutional neur
 4. Preprocessing requirements (normalization, resizing)
 5. Examples of samples from each class (visualized)
 
+
+### Images Notebook
+
+Estructure proyect
+
+<img width="264" height="232" alt="Captura" src="https://github.com/user-attachments/assets/a3175cd2-e432-4de8-b3e6-73c2a85f08e2" />
+
+
 ### This Lab: CIFAR-10
 
 In this repository we use **CIFAR-10** as the dataset:
@@ -141,24 +149,22 @@ The main analysis is in `convolutional_layers.ipynb` and generates several figur
 - **Clear separation**: Distinct sections for data prep → model definition → training → evaluation
 - **Inline comments**: Explain non-obvious operations, especially convolution logic
 
-### Deployment to AWS SageMaker
-
-The SageMaker flow in this repository is aligned with the TensorFlow/Keras notebook implementation.
+## Deployment to AWS SageMaker
 
 ### Steps:
 
-1. **Prepare notebook**: Ensure the CNN is trained and saved in TensorFlow SavedModel format.
-2. **Upload to SageMaker Studio**: Create or open a SageMaker notebook instance.
-3. **Train in cloud**: Run `sagemaker_scripts/train.py` with cloud resources.
-4. **Save model**: Export the trained Keras model into `SM_MODEL_DIR` as a SavedModel.
-5. **Create endpoint**: Deploy the SavedModel to a SageMaker TensorFlow endpoint.
-6. **Test inference**: Send a normalized CIFAR-10 image and inspect the predicted class probabilities.
+1. **Prepare notebook**: Ensure all cells are executable and documented
+2. **Upload to SageMaker Studio**: Create a SageMaker notebook instance
+3. **Train in cloud**: Run training with cloud resources
+4. **Save model**: Export weights and architecture parameters
+5. **Create endpoint**: Deploy to SageMaker endpoint for real-time inference
+6. **Test inference**: Document sample predictions on new data
 
 ### Example Inference Test:
 
 ```
 Input: Random image from test set
-Output: Probability vector over the 10 CIFAR-10 classes
+Output: Class prediction + confidence probability
 ```
 
 ## Assignment Structure & Tasks
@@ -274,9 +280,24 @@ Output: Probability vector over the 10 CIFAR-10 classes
 5. Test with sample images; document predictions
 
 **Document:**
-- Training time on cloud vs. local
-- Endpoint setup and API usage
-- Example inference requests and outputs
+# Estructure
+
+The CNN model was trained in SageMaker using a PyTorch Estimator and a custom training script. The trained model was saved to S3 and automatically packaged by SageMaker. After successful training, the model was deployed to a real-time endpoint and tested with a CIFAR-10 formatted input. The endpoint returned a valid class prediction, confirming correct deployment.
+
+
+<img width="335" height="233" alt="Captura" src="https://github.com/user-attachments/assets/ac0fe947-4d15-4e04-a1ef-9cd730f67467" />
+
+
+# Creation endpoints successfully
+
+<img width="1059" height="223" alt="Captura" src="https://github.com/user-attachments/assets/7962996d-52bc-45c7-9697-f14e31b9b707" />
+
+
+<img width="668" height="557" alt="Captura" src="https://github.com/user-attachments/assets/9e820c4d-fbbe-4686-91ce-cf2e10c7eeef" />
+
+
+<img width="689" height="721" alt="Captura" src="https://github.com/user-attachments/assets/95abe118-602e-44ab-974b-4a790fe2cc9e" />
+
 
 ---
 
@@ -295,7 +316,6 @@ Output: Probability vector over the 10 CIFAR-10 classes
   - [ ] Architecture diagrams (simple sketches acceptable)
   - [ ] Experimental results summary
   - [ ] Interpretation section
-- [ ] **Optional (bonus)**: Visualization of learned filters or feature maps
 
 ---
 
@@ -308,7 +328,7 @@ Output: Probability vector over the 10 CIFAR-10 classes
 | **CNN Architecture Design & Justification** | 25 | Intentional design choices; explicit reasoning for all hyperparameters |
 | **Experimental Rigor** | 25 | Controlled experiments; quantitative results; reproducibility |
 | **Interpretation & Clarity** | 20 | Deep reasoning about inductive bias and design trade-offs |
-| **Bonus: Visualization** | +5 | Learned filters, feature maps, or other insightful visualizations |
+| **Bonus: Visualization** | + | Learned filters, feature maps, or other insightful visualizations |
 
 ---
 
